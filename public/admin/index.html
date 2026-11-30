@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b2545">
+  <title>Wallo — Centre de suivi</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Connexion -->
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="card">
+      <h1>🌊 Wallo — Autorités</h1>
+      <label for="username">Identifiant</label>
+      <input id="username" autocomplete="username" required>
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="error" hidden></p>
+      <button class="btn primary" type="submit">Se connecter</button>
+    </form>
+  </section>
+
+  <!-- Tableau de bord -->
+  <div id="app-view" hidden>
+    <header class="bar">
+      <strong>🌊 Centre de suivi</strong>
+      <span class="spacer"></span>
+      <span id="refresh-info" class="muted small"></span>
+      <a class="btn ghost small" href="/api/admin/export.csv">Export CSV</a>
+      <span id="me" class="small"></span>
+      <button id="logout" class="btn ghost small">Déconnexion</button>
+    </header>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="filters">
+      <select id="f-status" aria-label="Statut"></select>
+      <select id="f-severity" aria-label="Gravité"></select>
+      <select id="f-type" aria-label="Type"></select>
+      <input id="f-q" type="search" placeholder="Code, lieu, téléphone…" aria-label="Recherche">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="list" aria-selected="true">Liste</button>
+        <button role="tab" data-tab="map" aria-selected="false">Carte</button>
+      </div>
+    </section>
+
+    <main class="layout" data-tab="list">
+      <section class="list-pane"><table class="list"><thead><tr>
+        <th>Gravité</th><th>Type</th><th>Lieu</th><th>Statut</th><th>Reçu</th>
+      </tr></thead><tbody id="rows"></tbody></table>
+      <p id="empty" class="muted center" hidden>Aucun signalement pour ces filtres.</p></section>
+      <section class="map-pane"><div id="map"></div><p id="no-gps" class="muted small"></p></section>
+    </main>
+  </div>
+
+  <!-- Détail -->
+  <div id="drawer" class="drawer" hidden>
+    <div class="drawer-bg" data-close></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="d-title">
+      <button class="close" data-close aria-label="Fermer">✕</button>
+      <div id="detail"></div>
+    </aside>
+  </div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/shared/constants.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

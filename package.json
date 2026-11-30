@@ -1,0 +1,16 @@
+{
+  "name": "wallo",
+  "version": "0.1.0",
+  "description": "Plateforme de signalement des urgences inondations — citoyens + autorités",
+  "private": true,
+  "main": "server.js",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "user:create": "node --no-warnings scripts/create-user.js",
+    "seed": "node --no-warnings scripts/seed-demo.js",
+    "test": "node --no-warnings --test test/*.test.js"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d47a1">
+  <meta name="description" content="Signaler une inondation aux autorités, même avec une connexion faible.">
+  <title>Wallo — Signaler une inondation</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span aria-hidden="true">🌊</span> Wallo</div>
+    <div id="net" class="net" role="status"></div>
+  </header>
+
+  <nav class="sos" aria-label="Numéros d'urgence">
+    <span>Danger immédiat ? Appelez :</span>
+    <div id="sos-links"></div>
+  </nav>
+
+  <main>
+    <!-- Écran 1 : formulaire -->
+    <section id="view-form">
+      <h1>Signaler une inondation</h1>
+      <form id="report-form" novalidate>
+        <fieldset>
+          <legend>1. Que se passe-t-il ?</legend>
+          <div id="types" class="tiles"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Gravité</legend>
+          <div id="severities" class="sev"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Où ?</legend>
+          <button type="button" id="gps-btn" class="btn btn-outline">📍 Utiliser ma position</button>
+          <p id="gps-status" class="hint" aria-live="polite"></p>
+          <label for="location_text">Quartier, rue ou repère connu</label>
+          <input id="location_text" name="location_text" maxlength="200" autocomplete="off"
+                 placeholder="ex. Keur Massar, derrière la grande mosquée">
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Détails <small>(facultatif)</small></legend>
+          <label for="people">Nombre de personnes touchées</label>
+          <input id="people" name="people" type="number" inputmode="numeric" min="0" max="10000">
+
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="3" maxlength="1000"
+                    placeholder="Hauteur de l'eau, enfants, personnes âgées, malades…"></textarea>
+
+          <label for="photo" class="btn btn-outline file">📷 Ajouter une photo</label>
+          <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+          <div id="photo-preview" class="photo-preview" hidden></div>
+
+          <label for="phone">Votre téléphone (pour être rappelé)</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="77 123 45 67">
+          <p class="hint">Visible uniquement par les autorités.</p>
+        </fieldset>
+
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary btn-big" id="submit-btn">Envoyer le signalement</button>
+      </form>
+    </section>
+
+    <!-- Écran 2 : confirmation -->
+    <section id="view-done" hidden>
+      <div class="done">
+        <div class="done-icon" aria-hidden="true">✅</div>
+        <h1 id="done-title">Signalement envoyé</h1>
+        <p id="done-text"></p>
+        <p class="code-label">Votre code de suivi</p>
+        <p id="done-code" class="code"></p>
+        <p class="hint">Notez ce code. Il permet de suivre la prise en charge.</p>
+        <button class="btn btn-primary" id="new-btn">Nouveau signalement</button>
+      </div>
+    </section>
+
+    <!-- Suivi -->
+    <section id="view-track">
+      <h2>Suivre un signalement</h2>
+      <form id="track-form" class="row">
+        <input id="track-code" placeholder="W-XXXXXX" autocapitalize="characters" aria-label="Code de suivi">
+        <button class="btn btn-outline" type="submit">Voir</button>
+      </form>
+      <div id="track-result" aria-live="polite"></div>
+      <h3>Mes signalements</h3>
+      <ul id="mine" class="mine"></ul>
+    </section>
+
+    <section class="tips">
+      <h2>Consignes de sécurité</h2>
+      <ul>
+        <li>Coupez l'électricité si l'eau entre chez vous.</li>
+        <li>Ne traversez jamais une zone inondée à pied ou en voiture : 30 cm d'eau suffisent à emporter une voiture.</li>
+        <li>Montez en hauteur et gardez votre téléphone chargé.</li>
+        <li>Buvez uniquement de l'eau potable ou bouillie.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/shared/constants.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
